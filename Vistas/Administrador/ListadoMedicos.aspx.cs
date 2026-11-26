@@ -3,11 +3,14 @@ using System;
 using System.Data;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Negocio;
 
 namespace Vistas.Administrador
 {
     public partial class ListadoMedicos : System.Web.UI.Page
     {
+        NegocioMedico negocio = new NegocioMedico();
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -17,74 +20,24 @@ namespace Vistas.Administrador
                     lblUsuario.Text = "Usuario: " + Session["Usuario"].ToString();
                 }
 
+                CargarEspecialidades();
                 CargarMedicos();
             }
         }
 
         protected DataTable ObtenerMedicos()
         {
-            DataTable dt = new DataTable();
+            return negocio.getTabla();
+        }
 
-            dt.Columns.Add("ID_Medico");
-            dt.Columns.Add("Legajo");
-            dt.Columns.Add("DNI");
-            dt.Columns.Add("Nombre");
-            dt.Columns.Add("Apellido");
-            dt.Columns.Add("Fecha de Nacimiento");
-            dt.Columns.Add("Especialidad");
-            dt.Columns.Add("Telefono");
-            dt.Columns.Add("Email");
-            dt.Columns.Add("Horario");
+        private void CargarEspecialidades()
+        {
+            ddlEspecialidad.DataSource = negocio.getTablaEspecialidades();
+            ddlEspecialidad.DataTextField = "Nombre_Especialidad";
+            ddlEspecialidad.DataValueField = "ID_Especialidad";
+            ddlEspecialidad.DataBind();
 
-            dt.Rows.Add(
-                "1",
-                "ME001",
-                "28567890",
-                "Laura",
-                "López",
-                "12/04/1978",
-                "Cardiología",
-                "1133332222",
-                "lauralopez@gmail.com",
-                "Lun, Mié y Vie 09:00 - 13:00");
-
-            dt.Rows.Add(
-                "2",
-                "ME002",
-                "30123456",
-                "Martín",
-                "García",
-                "25/09/1983",
-                "Pediatría",
-                "1155554444",
-                "martingarcia@gmail.com",
-                "Mar y Jue 10:00 - 14:00");
-
-            dt.Rows.Add(
-                "3",
-                "ME003",
-                "77777777",
-                "Diego",
-                "Gómez",
-                "18/01/1975",
-                "Clínica Médica",
-                "1177776666",
-                "diegogomez@gmail.com",
-                "Mar y Jue 09:00 - 15:00");
-
-            dt.Rows.Add(
-                "4",
-                "ME004",
-                "88888888",
-                "Mariana",
-                "López",
-                "07/06/1988",
-                "Dermatología",
-                "1199998888",
-                "marianalopez@gmail.com",
-                "Lun a Vie 10:00 - 16:00");
-
-            return dt;
+            ddlEspecialidad.Items.Insert(0, new ListItem("Todas", "0"));
         }
 
         protected void CargarMedicos()
@@ -96,8 +49,8 @@ namespace Vistas.Administrador
 
             if (dni != "")
             {
-                filtro = "DNI LIKE '%" +
-                    dni.Replace("'", "''") + "%'";
+                filtro = "Convert(DNI, 'System.String') LIKE '%"
+                    + dni.Replace("'", "''") + "%'";
             }
 
             if (ddlEspecialidad.SelectedValue != "0")
@@ -107,8 +60,8 @@ namespace Vistas.Administrador
                     filtro += " AND ";
                 }
 
-                filtro += "Especialidad = '" +
-                    ddlEspecialidad.SelectedItem.Text.Replace("'", "''") + "'";
+                filtro += "ID_Especialidad = "
+                    + Convert.ToInt32(ddlEspecialidad.SelectedValue);
             }
 
             DataView vista = new DataView(dt);
@@ -156,8 +109,7 @@ namespace Vistas.Administrador
             CargarMedicos();
         }
 
-        protected void gvMedicos_RowCommand(
-            object sender, GridViewCommandEventArgs e)
+        protected void gvMedicos_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "ModificarMedico")
             {
@@ -166,6 +118,42 @@ namespace Vistas.Administrador
                 Session["IdMedicoModificar"] = idMedico;
 
                 Response.Redirect("~/Administrador/ModificarMedico.aspx");
+            }
+            else if (e.CommandName == "EliminarMedico")
+            {
+                int idMedico = Convert.ToInt32(e.CommandArgument);
+                int filasAfectadas;
+
+                try
+                {
+                    filasAfectadas = negocio.bajaMedico(idMedico);
+                }
+                catch (Exception)
+                {
+                    lblMensaje.ForeColor = System.Drawing.Color.Red;
+                    lblMensaje.Text = "No se pudo eliminar el medico";
+                    return;
+                }
+
+                if (filasAfectadas > 0)
+                {
+                    if (gvMedicos.Rows.Count == 1 && gvMedicos.PageIndex > 0)
+                    {
+                        gvMedicos.PageIndex--;
+                    }
+
+                    CargarMedicos();
+
+                    lblMensaje.ForeColor = System.Drawing.Color.Red;
+                    lblMensaje.Text = "Medico eliminado correctamente.";
+                }
+                else
+                {
+                    CargarMedicos();
+
+                    lblMensaje.ForeColor = System.Drawing.Color.Red;
+                    lblMensaje.Text = "El moedico no existe o ya fue eliminado.";
+                }
             }
         }
     }

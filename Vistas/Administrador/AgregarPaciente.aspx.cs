@@ -7,7 +7,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using Datos;
 using Entidades;
-
+using Negocio;
 namespace Vistas.Administrador
 {
     public partial class AgregarPaciente : System.Web.UI.Page
@@ -98,12 +98,29 @@ namespace Vistas.Administrador
             pac.CorreoElectronico_Paciente = txtEmail.Text;
             pac.Telefono_Paciente = txtTelefono.Text;
             pac.Activo_Paciente = true;
+            NegocioPaciente negocio = new NegocioPaciente();
+            int filasAfectadas;
 
-            DaoPaciente dao = new DaoPaciente();
+            try
+            {
+                filasAfectadas = negocio.agregarPaciente(pac);
+            }
+            catch (Exception)
+            {
+                lblMensaje.ForeColor = System.Drawing.Color.Red;
+                lblMensaje.Text = "No se pudo conectar con la base de datos.";
+                return;
+            }
 
-            int filasAfectadas = dao.agregarPaciente(pac);
+            if (filasAfectadas == -1)
+            {
+                lblMensaje.ForeColor = System.Drawing.Color.Red;
+                lblMensaje.Text = "Ya existe un paciente con ese DNI.";
+                return;
+            }
 
             if (filasAfectadas > 0)
+
             {
                 lblMensaje.ForeColor = System.Drawing.Color.Green;
                 lblMensaje.Text = "Paciente agregado correctamente.";

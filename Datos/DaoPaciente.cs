@@ -85,6 +85,73 @@ namespace Datos
                 pActivo
             );
         }
+        public DataTable obtenerPacientePorId(int idPaciente)
+        {
+            string consulta = @"SELECT p.*, l.ID_Provincia FROM Pacientes p 
+                INNER JOIN Localidades l
+                ON p.ID_Localidad = l.ID_Localidad
+                WHERE p.ID_Paciente = @idPaciente";
+
+            SqlParameter parametro = new SqlParameter("@idPaciente", idPaciente);
+
+            return ds.ObtenerTabla("Paciente", consulta, parametro);
+        }
+
+        public int modificarPaciente(Paciente pac)
+        {
+            string consulta = @" UPDATE Pacientes
+                SET
+                    DNI_Paciente = @dni,
+                    Nombre_Paciente = @nombre,
+                    Apellido_Paciente = @apellido,
+                    Sexo_Paciente = @sexo,
+                    Nacionalidad_Paciente = @nacionalidad,
+                    FechaNacimiento_Paciente = @fechaNacimiento,
+                    Direccion_Paciente = @direccion,
+                    ID_Localidad = @idLocalidad,
+                    CorreoElectronico_Paciente = @correo,
+                    Telefono_Paciente = @telefono
+                WHERE ID_Paciente = @idPaciente";
+
+            SqlParameter pId = new SqlParameter("@idPaciente", pac.ID_Paciente);
+            SqlParameter pDni = new SqlParameter("@dni", pac.DNI_Paciente);
+            SqlParameter pNombre = new SqlParameter("@nombre", pac.Nombre_Paciente);
+            SqlParameter pApellido = new SqlParameter("@apellido", pac.Apellido_Paciente);
+            SqlParameter pSexo = new SqlParameter("@sexo", pac.Sexo_Paciente);
+            SqlParameter pNacionalidad = new SqlParameter("@nacionalidad", pac.Nacionalidad_Paciente);
+            SqlParameter pFecha = new SqlParameter("@fechaNacimiento", pac.FechaNacimiento_Paciente);
+            SqlParameter pDireccion = new SqlParameter("@direccion", pac.Direccion_Paciente);
+            SqlParameter pLocalidad = new SqlParameter("@idLocalidad", pac.ID_Localidad);
+            SqlParameter pCorreo = new SqlParameter("@correo", pac.CorreoElectronico_Paciente);
+            SqlParameter pTelefono = new SqlParameter("@telefono", pac.Telefono_Paciente);
+
+            return ds.EjecutarConsulta(
+                consulta,
+                pId,
+                pDni,
+                pNombre,
+                pApellido,
+                pSexo,
+                pNacionalidad,
+                pFecha,
+                pDireccion,
+                pLocalidad,
+                pCorreo,
+                pTelefono
+            );
+        }
+        public bool existeDniPaciente(int dni, int idExcluir)
+        {
+            string consulta = @"SELECT COUNT(*) FROM Pacientes
+                WHERE DNI_Paciente = @dni AND ID_Paciente <> @idExcluir";
+
+            SqlParameter pDni = new SqlParameter("@dni", dni);
+            SqlParameter pId = new SqlParameter("@idExcluir", idExcluir);
+
+            int cantidad = Convert.ToInt32(ds.EjecutarEscalar(consulta, pDni, pId));
+
+            return cantidad > 0;
+        }
 
     }
 }

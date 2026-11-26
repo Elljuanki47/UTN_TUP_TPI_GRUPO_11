@@ -85,13 +85,6 @@
             <asp:DropDownList ID="ddlEspecialidad" runat="server"
                 AutoPostBack="True"
                 OnSelectedIndexChanged="ddlEspecialidad_SelectedIndexChanged">
-
-                <asp:ListItem Text="Todas" Value="0" />
-                <asp:ListItem Text="Clínica Médica" Value="1" />
-                <asp:ListItem Text="Cardiología" Value="2" />
-                <asp:ListItem Text="Pediatría" Value="3" />
-                <asp:ListItem Text="Dermatología" Value="4" />
-
             </asp:DropDownList>
 
             <br />
@@ -125,9 +118,10 @@
                         HeaderText="APELLIDO"
                         ItemStyle-HorizontalAlign="Center" />
 
-                    <asp:BoundField DataField="Fecha de Nacimiento"
-                        HeaderText="FECHA DE NACIMIENTO"
-                        ItemStyle-HorizontalAlign="Center" />
+                    <asp:BoundField
+                        DataField="Fecha de Nacimiento"
+                        HeaderText="Fecha de Nacimiento"
+                        DataFormatString="{0:dd/MM/yyyy}" />
 
                     <asp:BoundField DataField="Especialidad"
                         HeaderText="ESPECIALIDAD"
@@ -155,6 +149,20 @@
                                 CommandArgument='<%# Eval("ID_Medico") %>'
                                 CausesValidation="False" />
 
+                        </ItemTemplate>
+                    </asp:TemplateField>
+
+                    <asp:TemplateField HeaderText="ELIMINAR">
+                        <ItemTemplate>
+                            <asp:LinkButton
+                                ID="btnEliminar"
+                                runat="server"
+                                Text="Eliminar"
+                                CommandName="EliminarMedico"
+                                CommandArgument='<%# Eval("ID_Medico") %>'
+                                CausesValidation="False"
+                                OnClientClick="return confirm('¿Está seguro de que desea eliminar este médico?');">
+                            </asp:LinkButton>
                         </ItemTemplate>
                     </asp:TemplateField>
 

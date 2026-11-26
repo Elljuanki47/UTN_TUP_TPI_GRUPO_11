@@ -4,6 +4,8 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Entidades;
+using Negocio;
 
 namespace Vistas
 {
@@ -21,29 +23,38 @@ namespace Vistas
         {
             if (!Page.IsValid) return;
 
-            string usuario = txtUsuario.Text.Trim().ToLowerInvariant();
-            string clave = txtContrasenia.Text;
+            NegocioUsuario negocio = new NegocioUsuario();
+            Usuario usuario;
 
-            if (clave != "demo" ||
-                (usuario != "medico1" && usuario != "medico2" && usuario != "admin"))
+            try
+            {
+                usuario = negocio.ValidarUsuario(txtUsuario.Text, txtContrasenia.Text);
+            }
+            catch (Exception)
+            {
+                lblErrorIngreso.Text = "No se pudo conectar con la base de datos.";
+                return;
+            }
+
+            if (usuario == null)
             {
                 lblErrorIngreso.Text = "Usuario o contraseña incorrectos.";
                 return;
             }
 
             Session.Clear();
+            Session["Usuario"] = usuario.NombreMostrar;
+            Session["TipoUsuario"] = usuario.Tipo_Usuario;
 
-            if (usuario == "admin")
+            if (usuario.Tipo_Usuario == "Administrador")
             {
-                Session["Usuario"] = "Administrador de prueba";
                 Response.Redirect("~/Administrador/InicioAdmin.aspx");
                 return;
             }
 
-            Session["IdMedicoDemo"] = usuario;
-            Session["Usuario"] = usuario == "medico1" ? "Dra. López" : "Dr. García";
+            Session["IdMedico"] = usuario.ID_Medico;
+            Session["IdMedicoDemo"] = usuario.Nombre_Usuario; 
             Response.Redirect("~/Medico/InicioMedico.aspx");
         }
     }
-    
 }

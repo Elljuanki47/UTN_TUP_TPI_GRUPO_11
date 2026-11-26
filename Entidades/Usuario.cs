@@ -15,6 +15,8 @@ namespace Entidades
     public string Tipo_Usuario { get; set; }
     public int? ID_Medico { get; set; }
     public string NombreMostrar { get; set; }
-}
+
+        public string Clave_Usuario { get; set; }
+    }
 }
 

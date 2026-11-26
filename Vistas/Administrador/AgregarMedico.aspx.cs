@@ -1,9 +1,13 @@
-﻿using System;
+﻿using Entidades;
+using Negocio;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using System.Data;
+
 
 namespace Vistas.Administrador
 {
@@ -11,11 +15,22 @@ namespace Vistas.Administrador
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack && Session["Usuario"] != null)
+            if (!IsPostBack)
             {
-                lblUsuario.Text = "Usuario: " + Session["Usuario"].ToString();
-            }
+                if (Session["Usuario"] != null)
+                {
+                    lblUsuario.Text = "Usuario: " + Session["Usuario"].ToString();
+                }
 
+                NegocioMedico negocio = new NegocioMedico();
+
+                ddlEspecialidad.DataSource = negocio.getTablaEspecialidades();
+                ddlEspecialidad.DataTextField = "Nombre_Especialidad";
+                ddlEspecialidad.DataValueField = "ID_Especialidad";
+                ddlEspecialidad.DataBind();
+
+                ddlEspecialidad.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
+            }
         }
         protected void ddlProvincia_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -49,43 +64,88 @@ namespace Vistas.Administrador
                 return;
             }
 
-            bool seleccionoDia = false;
+            DateTime fechaNacimiento;
 
-            foreach (ListItem dia in cblDias.Items)
-            {
-                if (dia.Selected)
-                {
-                    seleccionoDia = true;
-                }
-            }
-
-            if (!seleccionoDia)
+            if (!DateTime.TryParse(txtFechaNacimiento.Text, out fechaNacimiento) ||
+                fechaNacimiento.Date > DateTime.Today)
             {
                 lblMensaje.ForeColor = System.Drawing.Color.Red;
-                lblMensaje.Text = "Seleccione al menos un dia de atencion.";
+                lblMensaje.Text = "Ingrese una fecha de nacimiento válida.";
                 return;
             }
 
             TimeSpan horaDesde;
             TimeSpan horaHasta;
 
-            if (!TimeSpan.TryParse(txtHoraDesde.Text, out horaDesde) || !TimeSpan.TryParse(txtHoraHasta.Text, out horaHasta))
-            {
-                lblMensaje.ForeColor = System.Drawing.Color.Red;
-                lblMensaje.Text = "Ingrese ambos horarios de antencion.";
-                return;
-            }
+            TimeSpan.TryParse(txtHoraDesde.Text, out horaDesde);
+            TimeSpan.TryParse(txtHoraHasta.Text, out horaHasta);
 
             if (horaDesde >= horaHasta)
             {
                 lblMensaje.ForeColor = System.Drawing.Color.Red;
-                lblMensaje.Text = "El horario de inicio debe ser anterior al de finalizacion";
+                lblMensaje.Text = "El horario de inicio debe ser anterior al de finalización.";
                 return;
             }
 
-            lblMensaje.ForeColor = System.Drawing.Color.Blue;
-            lblMensaje.Text = "Formulario validado. El registro del medico se implementara en la proxima entrega.";
-            LimpiarCampos();
+            bool seleccionoDia = false;
+            List<string> dias = new List<string>();
+
+            foreach (ListItem dia in cblDias.Items)
+            {
+                if (dia.Selected)
+                {
+                    seleccionoDia = true;
+                    dias.Add(dia.Text);
+                }
+            }
+
+            if (!seleccionoDia)
+            {
+                lblMensaje.ForeColor = System.Drawing.Color.Red;
+                lblMensaje.Text = "Seleccione al menos un día de atención.";
+                return;
+            }
+
+            Entidades.Medico med = new Entidades.Medico();
+
+            med.Legajo_Medico = Convert.ToInt32(txtLegajo.Text);
+            med.DNI_Medico = Convert.ToInt32(txtDni.Text);
+            med.Nombre_Medico = txtNombre.Text;
+            med.Apellido_Medico = txtApellido.Text;
+            med.Sexo_Medico = ddlSexo.SelectedItem.Text;
+            med.Nacionalidad_Medico = txtNacionalidad.Text;
+            med.FechaNacimiento_Medico = fechaNacimiento;
+            med.Direccion_Medico = txtDireccion.Text;
+            med.ID_Localidad = Convert.ToInt32(ddlLocalidad.SelectedValue);
+            med.ID_Especialidad = Convert.ToInt32(ddlEspecialidad.SelectedValue);
+            med.CorreoElectronico_Medico = txtCorreo.Text;
+            med.Telefono_Medico = txtTelefono.Text;
+            med.Activo_Medico = true;
+            med.HoraDesde_Medico = horaDesde;
+            med.HoraHasta_Medico = horaHasta;
+
+            Usuario usu = new Usuario();
+
+            usu.Nombre_Usuario = txtUsuario.Text;
+            usu.Clave_Usuario = txtContrasenia.Text;
+            usu.Tipo_Usuario = "Medico";
+
+            NegocioMedico negocio = new NegocioMedico();
+
+            int filasAfectadas = negocio.agregarMedico(med, usu, dias);
+
+            if (filasAfectadas > 0)
+            {
+                lblMensaje.ForeColor = System.Drawing.Color.Green;
+                lblMensaje.Text = "Medico agregado correctamente.";
+
+                LimpiarCampos();
+            }
+            else
+            {
+                lblMensaje.ForeColor = System.Drawing.Color.Red;
+                lblMensaje.Text = "No se pudo agregar el medico.";
+            }
         }
 
         protected void LimpiarCampos()

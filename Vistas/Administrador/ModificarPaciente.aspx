@@ -90,8 +90,8 @@
                     <td class="auto-style2"><asp:Label ID="lblSexo" runat="server" Text="Sexo:" Font-Size="12pt"></asp:Label></td>
                     <td>
                         <asp:DropDownList ID="ddlSexo" runat="server" Width="228px" Font-Size="12pt">
-                            <asp:ListItem Text="Masculino"></asp:ListItem>
-                            <asp:ListItem Text="Femenino"></asp:ListItem>
+                            <asp:ListItem Text="Masculino" Value="Masculino"></asp:ListItem>
+                            <asp:ListItem Text="Femenino" Value="Femenino"></asp:ListItem>
                         </asp:DropDownList>
                     </td>
                 </tr>

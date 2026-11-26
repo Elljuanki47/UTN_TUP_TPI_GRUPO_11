@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Collections.Generic;
+using Entidades;
 
 namespace Datos
 {
@@ -55,5 +57,7 @@ namespace Datos
                 return comando.ExecuteScalar();
             }
         }
+
+          
     }
 }

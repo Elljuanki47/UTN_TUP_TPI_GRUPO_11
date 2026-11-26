@@ -146,6 +146,17 @@
                                 CausesValidation="False" />
                         </ItemTemplate>
                     </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="ELIMINAR"
+                        ItemStyle-HorizontalAlign="Center">
+                        <ItemTemplate>
+                            <asp:LinkButton ID="btnEliminar" runat="server"
+                                Text="Eliminar"
+                                CommandName="EliminarPaciente"
+                                CommandArgument='<%# Eval("ID_Paciente") %>'
+                                CausesValidation="False"
+                                OnClientClick="return confirm('¿Está seguro que desea eliminar el registro?');" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
 
                 </Columns>
 

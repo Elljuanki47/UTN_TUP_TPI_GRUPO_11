@@ -96,7 +96,7 @@ namespace Vistas.Administrador
         }
 
         protected void gvPacientes_RowCommand(
-            object sender, GridViewCommandEventArgs e)
+     object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "ModificarPaciente")
             {
@@ -105,6 +105,32 @@ namespace Vistas.Administrador
                 Session["IdPacienteModificar"] = idPaciente;
 
                 Response.Redirect("~/Administrador/ModificarPaciente.aspx");
+            }
+            else if (e.CommandName == "EliminarPaciente")
+            {
+                int idPaciente = Convert.ToInt32(e.CommandArgument);
+
+                try
+                {
+                    negocio.bajaPaciente(idPaciente);
+                }
+                catch (Exception)
+                {
+                    lblMensaje.ForeColor = System.Drawing.Color.Red;
+                    lblMensaje.Text = "No se pudo eliminar el paciente.";
+                    return;
+                }
+
+                // Si se eliminó el único registro de la última página, volver una página atrás
+                if (gvPacientes.Rows.Count == 1 && gvPacientes.PageIndex > 0)
+                {
+                    gvPacientes.PageIndex--;
+                }
+
+                CargarPacientes();
+
+                lblMensaje.ForeColor = System.Drawing.Color.Green;
+                lblMensaje.Text = "Paciente eliminado correctamente.";
             }
         }
     }
