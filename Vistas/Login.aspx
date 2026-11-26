@@ -35,7 +35,6 @@
 
             <table class="auto-style1">
                 <tr>
-                    <td</td>
                     <td>Usuario:</td>
                     <td class="auto-style5">
                         <asp:TextBox ID="txtUsuario" runat="server"></asp:TextBox>
@@ -67,6 +66,7 @@
                     <td class="auto-style2">&nbsp;</td>
                     <td class="auto-style5">
                         <asp:Button ID="btnIngresar" runat="server" Text="Ingresar" OnClick="btnIngresar_Click" />
+                        <asp:Label ID="lblErrorIngreso" runat="server" ForeColor="Red" />
                     </td>
                     <td>&nbsp;</td>
                     <td>&nbsp;</td>

@@ -178,6 +178,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Datos\Datos.csproj">
+      <Project>{88b84b92-f6f6-4319-be72-19633150ff19}</Project>
+      <Name>Datos</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Entidades\Entidades.csproj">
       <Project>{99c160a5-5dfc-4e2d-9f0d-96f0b51e2507}</Project>
       <Name>Entidades</Name>

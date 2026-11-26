@@ -7,7 +7,14 @@ namespace Vistas.Administrador
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack && Session["Usuario"] != null)
+            if (Session["Usuario"] == null ||
+                Session["IdMedicoDemo"] != null)
+            {
+                Response.Redirect("~/Login.aspx");
+                return;
+            }
+
+            if (!IsPostBack)
             {
                 lblUsuario.Text = "Usuario: " + Session["Usuario"].ToString();
             }

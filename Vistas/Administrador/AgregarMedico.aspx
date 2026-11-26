@@ -164,10 +164,14 @@
             <tr>
                 <td class="auto-style3">Provincia:</td>
                 <td class="auto-style2">
-                    <asp:TextBox ID="txtProvincia" runat="server"></asp:TextBox>
+                    <asp:DropDownList ID="ddlProvincia" runat="server" AutoPostBack="True" OnSelectedIndexChanged="ddlProvincia_SelectedIndexChanged"><asp:ListItem Text="-- Seleccione --" Value="0" />
+                        <asp:ListItem Text="Buenos Aires" Value="1" />
+                        <asp:ListItem Text="Córdoba" Value="2" />
+                        <asp:ListItem Text="Santa Fe" Value="3" />
+                    </asp:DropDownList>
                 </td>
                 <td>
-                    <asp:RequiredFieldValidator ID="rfvProvincia" runat="server" ControlToValidate="txtProvincia" ErrorMessage="Ingrese la provincia." ForeColor="Red" />
+                    <asp:RequiredFieldValidator ID="rfvProvincia" runat="server" ControlToValidate="ddlProvincia" InitialValue="0" ErrorMessage="Seleccione una provincia." ForeColor="Red" />
                 </td>
                 <td>&nbsp;</td>
                 <td class="auto-style8">&nbsp;</td>
@@ -176,10 +180,12 @@
             <tr>
                 <td class="auto-style3">Localidad:</td>
                 <td class="auto-style2">
-                    <asp:TextBox ID="txtLocalidad" runat="server"></asp:TextBox>
+                    <asp:DropDownList ID="ddlLocalidad" runat="server">
+                        <asp:ListItem Text="-- Seleccione una provincia primero --" Value="0" />
+                    </asp:DropDownList>
                 </td>
                 <td>
-                    <asp:RequiredFieldValidator ID="rfvLocalidad" runat="server" ControlToValidate="txtLocalidad" ErrorMessage="Ingrese la localidad." ForeColor="Red" />
+                    <asp:RequiredFieldValidator ID="rfvLocalidad" runat="server" ControlToValidate="ddlLocalidad" InitialValue="0" ErrorMessage="Seleccione una localidad." ForeColor="Red" />
                 </td>
                 <td>&nbsp;</td>
                 <td class="auto-style8">&nbsp;</td>

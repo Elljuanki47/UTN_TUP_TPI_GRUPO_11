@@ -17,6 +17,28 @@ namespace Vistas.Administrador
             }
 
         }
+        protected void ddlProvincia_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            ddlLocalidad.Items.Clear();
+            ddlLocalidad.Items.Add(new ListItem("-- Seleccione --", "0"));
+
+            if (ddlProvincia.SelectedValue == "1")
+            {
+                ddlLocalidad.Items.Add(new ListItem("San Fernando", "1"));
+                ddlLocalidad.Items.Add(new ListItem("Tigre", "2"));
+                ddlLocalidad.Items.Add(new ListItem("San Isidro", "3"));
+            }
+            else if (ddlProvincia.SelectedValue == "2")
+            {
+                ddlLocalidad.Items.Add(new ListItem("Córdoba Capital", "4"));
+                ddlLocalidad.Items.Add(new ListItem("Villa Carlos Paz", "5"));
+            }
+            else if (ddlProvincia.SelectedValue == "3")
+            {
+                ddlLocalidad.Items.Add(new ListItem("Rosario", "6"));
+                ddlLocalidad.Items.Add(new ListItem("Santa Fe Capital", "7"));
+            }
+        }
 
         protected void btnGuardar_Click(object sender, EventArgs e)
         {
@@ -78,8 +100,12 @@ namespace Vistas.Administrador
             txtFechaNacimiento.Text = "";
 
             txtDireccion.Text = "";
-            txtProvincia.Text = "";
-            txtLocalidad.Text = "";
+
+            ddlProvincia.SelectedIndex = 0;
+
+            ddlLocalidad.Items.Clear();
+            ddlLocalidad.Items.Add(new ListItem("-- Seleccione una provincia primero --", "0"));
+
             txtTelefono.Text = "";
 
             txtCorreo.Text = "";

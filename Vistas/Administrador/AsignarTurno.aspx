@@ -56,11 +56,10 @@
                 <tr>
                     <td class="auto-style2">Seleccione una especialidad:</td>
                     <td class="auto-style3">
-                        <asp:DropDownList ID="ddlEspecialidad" runat="server">
-                        </asp:DropDownList>
+                        <asp:DropDownList ID="ddlEspecialidad" runat="server" AutoPostBack="True" CausesValidation="False" OnSelectedIndexChanged="ddlEspecialidad_SelectedIndexChanged"></asp:DropDownList>
                     </td>
                     <td>
-                        <asp:RequiredFieldValidator ID="rfvEspecialidad" runat="server" ControlToValidate="ddlEspecialidad" ErrorMessage="RequiredFieldValidator" ForeColor="Red">Debe seleccionar una especialidad</asp:RequiredFieldValidator>
+                        <asp:RequiredFieldValidator ID="rfvEspecialidad" runat="server" ControlToValidate="ddlEspecialidad" ErrorMessage="RequiredFieldValidator" ForeColor="Red" InitialValue="0">Debe seleccionar una especialidad</asp:RequiredFieldValidator>
                     </td>
                     <td>&nbsp;</td>
                     <td>&nbsp;</td>
@@ -85,11 +84,10 @@
                 <tr>
                     <td class="auto-style2">Seleccione un medico:</td>
                     <td class="auto-style3">
-                        <asp:DropDownList ID="ddlMedico" runat="server">
-                        </asp:DropDownList>
+                        <asp:DropDownList ID="ddlMedico" runat="server" AutoPostBack="True" CausesValidation="False" OnSelectedIndexChanged="ddlMedico_SelectedIndexChanged"></asp:DropDownList>
                     </td>
                     <td>
-                        <asp:RequiredFieldValidator ID="rfvMedico" runat="server" ControlToValidate="ddlMedico" ErrorMessage="RequiredFieldValidator" ForeColor="Red">Debe seleccionar un medico</asp:RequiredFieldValidator>
+                        <asp:RequiredFieldValidator ID="rfvMedico" runat="server" ControlToValidate="ddlMedico" ErrorMessage="RequiredFieldValidator" ForeColor="Red" InitialValue="0">Debe seleccionar un medico</asp:RequiredFieldValidator>
                     </td>
                     <td>&nbsp;</td>
                     <td>&nbsp;</td>
@@ -114,7 +112,8 @@
                 <tr>
                     <td class="auto-style2">Seleccione un dia:</td>
                     <td class="auto-style3">
-                        <asp:TextBox ID="txtDia" runat="server" TextMode="Date"></asp:TextBox>
+                        <asp:TextBox ID="txtDia" runat="server" TextMode="Date" AutoPostBack="True" CausesValidation="False" OnTextChanged="txtDia_TextChanged"></asp:TextBox>
+
                     </td>
                     <td>
                         <asp:RequiredFieldValidator ID="rfvDia" runat="server" ControlToValidate="txtDia" ErrorMessage="RequiredFieldValidator" ForeColor="Red">Debe seleccionar una fecha</asp:RequiredFieldValidator>
@@ -146,7 +145,7 @@
                         </asp:DropDownList>
                     </td>
                     <td>
-                        <asp:RequiredFieldValidator ID="rfvHora" runat="server" ControlToValidate="ddlHora" ErrorMessage="RequiredFieldValidator" ForeColor="Red">Debe seleccionar un horario</asp:RequiredFieldValidator>
+                        <asp:RequiredFieldValidator ID="rfvHora" runat="server" ControlToValidate="ddlHora" ErrorMessage="RequiredFieldValidator" ForeColor="Red" InitialValue="0">Debe seleccionar un horario</asp:RequiredFieldValidator>
                     </td>
                     <td>&nbsp;</td>
                     <td>&nbsp;</td>
@@ -199,7 +198,7 @@
                 </tr>
                 <tr>
                     <td class="auto-style2">
-                        <asp:Button ID="btnAsignar" runat="server" Text="Asignar" />
+                        <asp:Button ID="btnAsignar" runat="server" Text="Asignar turno" OnClick="btnAsignar_Click" />
                     </td>
                     <td class="auto-style3">&nbsp;</td>
                     <td>&nbsp;</td>
@@ -236,6 +235,11 @@
                     <td>&nbsp;</td>
                 </tr>
             </table>
+
+            <br />
+
+            <asp:Label ID="lblMensaje" runat="server"></asp:Label>
+
         </div>
     </form>
 </body>

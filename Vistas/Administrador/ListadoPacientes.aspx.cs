@@ -1,68 +1,110 @@
-﻿using System;
+﻿using Negocio;
+using System;
 using System.Data;
 using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace Vistas.Administrador
 {
     public partial class ListadoPacientes : System.Web.UI.Page
     {
+        NegocioPaciente negocio = new NegocioPaciente();
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack && Session["Usuario"] != null)
-            {
-                lblUsuario.Text = "Usuario: " + Session["Usuario"].ToString();
-            }
-
             if (!IsPostBack)
             {
-                DataTable dt = new DataTable();
+                if (Session["Usuario"] != null)
+                {
+                    lblUsuario.Text = "Usuario: " + Session["Usuario"].ToString();
+                }
 
-                dt.Columns.Add("ID Paciente");
-                dt.Columns.Add("DNI");
-                dt.Columns.Add("Nombre");
-                dt.Columns.Add("Apellido");
-                dt.Columns.Add("Fecha de Nacimiento");
-                dt.Columns.Add("Telefono");
-                dt.Columns.Add("Email");
+                CargarPacientes();
+            }
+        }
 
-                dt.Rows.Add(
-                    "PA001",
-                    "11111111",
-                    "Juan",
-                    "Perez",
-                    "15/03/1995",
-                    "1122223333",
-                    "juanperez@gmail.com");
+        protected DataTable ObtenerPacientes()
+        {
+            return negocio.getTabla();
+        }
 
-                dt.Rows.Add(
-                    "PA002",
-                    "22222222",
-                    "Ana",
-                    "Lopez",
-                    "22/08/1988",
-                    "1144445555",
-                    "analopez@gmail.com");
+        protected void CargarPacientes()
+        {
+            DataTable dt = ObtenerPacientes();
 
-                dt.Rows.Add(
-                    "PA003",
-                    "33333333",
-                    "Martin",
-                    "Garcia",
-                    "10/11/2000",
-                    "1166667777",
-                    "martingarcia@gmail.com");
+            string dni = txtDniBuscar.Text.Trim();
+            string filtro = "";
 
-                dt.Rows.Add(
-                    "PA004",
-                    "44444444",
-                    "Sofia",
-                    "Gomez",
-                    "08/05/2005",
-                    "1188889999",
-                    "sofiagomez@gmail.com");
+            if (dni != "")
+            {
+                filtro = "Convert(DNI_Paciente, 'System.String') LIKE '%" + dni.Replace("'", "''") + "%'";
+            }
 
-                gvPacientes.DataSource = dt;
-                gvPacientes.DataBind();
+            if (ddlFiltro.SelectedValue != "0")
+            {
+                if (filtro != "")
+                {
+                    filtro += " AND ";
+                }
+
+                filtro += "Nombre_Paciente = '" + ddlFiltro.SelectedItem.Text.Replace("'", "''") + "'";
+            }
+
+            DataView vista = new DataView(dt);
+            vista.RowFilter = filtro;
+
+            gvPacientes.DataSource = vista;
+            gvPacientes.DataBind();
+
+            if (vista.Count == 0)
+            {
+                lblMensaje.ForeColor = System.Drawing.Color.Red;
+                lblMensaje.Text = "No se encontraron pacientes.";
+            }
+            else
+            {
+                lblMensaje.Text = "";
+            }
+        }
+
+        protected void btnBuscar_Click(object sender, EventArgs e)
+        {
+            gvPacientes.PageIndex = 0;
+            CargarPacientes();
+        }
+
+        protected void btnMostrarTodos_Click(object sender, EventArgs e)
+        {
+            txtDniBuscar.Text = "";
+            ddlFiltro.SelectedIndex = 0;
+            gvPacientes.PageIndex = 0;
+
+            CargarPacientes();
+        }
+
+        protected void ddlFiltro_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            gvPacientes.PageIndex = 0;
+            CargarPacientes();
+        }
+
+        protected void gvPacientes_PageIndexChanging(
+            object sender, GridViewPageEventArgs e)
+        {
+            gvPacientes.PageIndex = e.NewPageIndex;
+            CargarPacientes();
+        }
+
+        protected void gvPacientes_RowCommand(
+            object sender, GridViewCommandEventArgs e)
+        {
+            if (e.CommandName == "ModificarPaciente")
+            {
+                string idPaciente = e.CommandArgument.ToString();
+
+                Session["IdPacienteModificar"] = idPaciente;
+
+                Response.Redirect("~/Administrador/ModificarPaciente.aspx");
             }
         }
     }

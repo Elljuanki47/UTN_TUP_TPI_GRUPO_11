@@ -42,7 +42,11 @@
 
             <asp:Label ID="lblSeleccionPaciente" runat="server" Text="Seleccione el DNI del paciente a modificar:" Font-Size="12pt"></asp:Label>
 
-            <asp:DropDownList ID="ddlPacientes" runat="server" Width="150px" Font-Size="12pt"></asp:DropDownList>
+            <asp:DropDownList ID="ddlPacientes" runat="server" Width="180px" Font-Size="12pt" AutoPostBack="True" CausesValidation="False" OnSelectedIndexChanged="ddlPacientes_SelectedIndexChanged"></asp:DropDownList>
+
+            <asp:RequiredFieldValidator ID="rfvPacientes" runat="server" ControlToValidate="ddlPacientes" InitialValue="0" ErrorMessage="Seleccione un paciente." ForeColor="Red" />
+
+            <asp:Panel ID="pnlDatosPaciente" runat="server" Visible="False">
 
             <table class="auto-style1">
 
@@ -54,17 +58,32 @@
 
                 <tr>
                     <td class="auto-style2"><asp:Label ID="lblDni" runat="server" Text="DNI:" Font-Size="12pt"></asp:Label></td>
-                    <td><asp:TextBox ID="txtDni" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox></td>
+                    <td>
+                        <asp:TextBox ID="txtDni" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox>
+
+                        <asp:RequiredFieldValidator ID="rfvDni" runat="server" ControlToValidate="txtDni" ErrorMessage="Ingrese el DNI." ForeColor="Red" />
+
+                        <asp:RegularExpressionValidator ID="revDni" runat="server" ControlToValidate="txtDni" ValidationExpression="^[0-9]{7,8}$" ErrorMessage="El DNI debe tener 7 u 8 dígitos." ForeColor="Red" />
+                    </td>
                 </tr>
 
                 <tr>
                     <td class="auto-style2"><asp:Label ID="lblNombre" runat="server" Text="Nombre:" Font-Size="12pt"></asp:Label></td>
-                    <td><asp:TextBox ID="txtNombre" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox></td>
+                    <td>
+                        <asp:TextBox ID="txtNombre" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox>
+
+                        <asp:RequiredFieldValidator ID="rfvNombre" runat="server" ControlToValidate="txtNombre" ErrorMessage="Ingrese el nombre." ForeColor="Red" />
+
+                    </td>
                 </tr>
 
                 <tr>
                     <td class="auto-style2"><asp:Label ID="lblApellido" runat="server" Text="Apellido:" Font-Size="12pt"></asp:Label></td>
-                    <td><asp:TextBox ID="txtApellido" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox></td>
+                    <td>
+                        <asp:TextBox ID="txtApellido" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox>
+
+                        <asp:RequiredFieldValidator ID="rfvApellido" runat="server" ControlToValidate="txtApellido" ErrorMessage="Ingrese el apellido." ForeColor="Red" />
+                    </td>
                 </tr>
 
                 <tr>
@@ -79,37 +98,74 @@
 
                 <tr>
                     <td class="auto-style2"><asp:Label ID="lblNacionalidad" runat="server" Text="Nacionalidad:" Font-Size="12pt"></asp:Label></td>
-                    <td><asp:TextBox ID="txtNacionalidad" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox></td>
+                    <td>
+                        <asp:TextBox ID="txtNacionalidad" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox>
+
+                        <asp:RequiredFieldValidator ID="rfvNacionalidad" runat="server" ControlToValidate="txtNacionalidad" ErrorMessage="Ingrese la nacionalidad." ForeColor="Red" />
+                    </td>
                 </tr>
 
                 <tr>
                     <td class="auto-style2"><asp:Label ID="lblFechaNacimiento" runat="server" Text="Fecha de nacimiento:" Font-Size="12pt"></asp:Label></td>
-                    <td><asp:TextBox ID="txtFechaNacimiento" runat="server" TextMode="Date" Width="223px" Font-Size="12pt"></asp:TextBox></td>
+                    <td>
+                        <asp:TextBox ID="txtFechaNacimiento" runat="server" TextMode="Date" Width="223px" Font-Size="12pt"></asp:TextBox>
+
+                        <asp:RequiredFieldValidator ID="rfvFechaNacimiento" runat="server" ControlToValidate="txtFechaNacimiento" ErrorMessage="Ingrese la fecha de nacimiento." ForeColor="Red" />
+                    </td>
                 </tr>
 
                 <tr>
                     <td class="auto-style2"><asp:Label ID="lblDireccion" runat="server" Text="Dirección:" Font-Size="12pt"></asp:Label></td>
-                    <td><asp:TextBox ID="txtDireccion" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox></td>
+                    <td>
+                        <asp:TextBox ID="txtDireccion" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox>
+
+                        <asp:RequiredFieldValidator ID="rfvDireccion" runat="server" ControlToValidate="txtDireccion" ErrorMessage="Ingrese la dirección." ForeColor="Red" />
+                    </td>
                 </tr>
  
                 <tr>
-                    <td class="auto-style2"><asp:Label ID="lblLocalidad" runat="server" Text="Localidad:" Font-Size="12pt"></asp:Label></td>
-                    <td><asp:TextBox ID="txtLocalidad" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox></td>
+                    <td class="auto-style2">Provincia:</td>
+                    <td>
+                        <asp:DropDownList ID="ddlProvincia" runat="server" Width="228px" AutoPostBack="True" CausesValidation="False" OnSelectedIndexChanged="ddlProvincia_SelectedIndexChanged">
+                            <asp:ListItem Text="-- Seleccione --" Value="0" />
+                            <asp:ListItem Text="Buenos Aires" Value="1" />
+                            <asp:ListItem Text="Córdoba" Value="2" />
+                            <asp:ListItem Text="Santa Fe" Value="3" />
+                        </asp:DropDownList>
+                
+                        <asp:RequiredFieldValidator ID="rfvProvincia" runat="server" ControlToValidate="ddlProvincia" InitialValue="0" ErrorMessage="Seleccione una provincia." ForeColor="Red" />
+                    </td>
                 </tr>
-
+                
                 <tr>
-                    <td class="auto-style2"><asp:Label ID="lblProvincia" runat="server" Text="Provincia:" Font-Size="12pt"></asp:Label></td>
-                    <td><asp:TextBox ID="txtProvincia" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox></td>
+                    <td class="auto-style2">Localidad:</td>
+                    <td>
+                        <asp:DropDownList ID="ddlLocalidad" runat="server" Width="228px">
+                            <asp:ListItem Text="-- Seleccione --" Value="0" />
+                        </asp:DropDownList>
+                
+                        <asp:RequiredFieldValidator ID="rfvLocalidad" runat="server" ControlToValidate="ddlLocalidad" InitialValue="0" ErrorMessage="Seleccione una localidad." ForeColor="Red" />
+                    </td>
                 </tr>
 
                 <tr>
                     <td class="auto-style2"><asp:Label ID="lblEmail" runat="server" Text="Correo electrónico:" Font-Size="12pt"></asp:Label></td>
-                    <td><asp:TextBox ID="txtEmail" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox></td>
+                    <td>
+                        <asp:TextBox ID="txtEmail" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox>
+                         
+                        <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Ingrese el correo electrónico." ForeColor="Red" />
+
+                        <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$" ErrorMessage="Ingrese un correo válido." ForeColor="Red" />
+                    </td>
                 </tr>
 
                 <tr>
                     <td class="auto-style2"><asp:Label ID="lblTelefono" runat="server" Text="Teléfono:" Font-Size="12pt"></asp:Label></td>
-                    <td><asp:TextBox ID="txtTelefono" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox></td>
+                    <td>
+                        <asp:TextBox ID="txtTelefono" runat="server" Width="220px" Font-Size="12pt"></asp:TextBox>
+
+                        <asp:RequiredFieldValidator ID="rfvTelefono" runat="server" ControlToValidate="txtTelefono" ErrorMessage="Ingrese el teléfono." ForeColor="Red" />
+                    </td>
                 </tr>
 
 
@@ -117,11 +173,13 @@
                     <td></td>
                     <td>
                     <br />
-                        <asp:Button ID="btnGuardarCambios" runat="server" Text="Guardar Cambios" Font-Size="12pt"/>
+                        <asp:Button ID="btnGuardarCambios" runat="server" Text="Guardar Cambios" Font-Size="12pt" OnClick="btnGuardarCambios_Click" />
                     </td>
                 </tr>
 
             </table>
+
+            </asp:Panel>
 
             <br />
 
