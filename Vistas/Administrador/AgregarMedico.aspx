@@ -55,6 +55,7 @@
                 </td>
                 <td>
                     <asp:RequiredFieldValidator ID="rfvLegajo" runat="server" ControlToValidate="txtLegajo" ErrorMessage="Ingrese el legajo." ForeColor="Red" />
+                    <asp:RegularExpressionValidator ID="revLegajo" runat="server" ControlToValidate="txtLegajo" ValidationExpression="^[0-9]{1,9}$" ErrorMessage="Ingrese un legajo numérico válido." ForeColor="Red" Display="Dynamic"></asp:RegularExpressionValidator>
                 </td>
                 <td>&nbsp;</td>
                 <td class="auto-style8">&nbsp;</td>
@@ -164,10 +165,7 @@
             <tr>
                 <td class="auto-style3">Provincia:</td>
                 <td class="auto-style2">
-                    <asp:DropDownList ID="ddlProvincia" runat="server" AutoPostBack="True" OnSelectedIndexChanged="ddlProvincia_SelectedIndexChanged"><asp:ListItem Text="-- Seleccione --" Value="0" />
-                        <asp:ListItem Text="Buenos Aires" Value="1" />
-                        <asp:ListItem Text="Córdoba" Value="2" />
-                        <asp:ListItem Text="Santa Fe" Value="3" />
+                    <asp:DropDownList ID="ddlProvincia" runat="server" AutoPostBack="True" OnSelectedIndexChanged="ddlProvincia_SelectedIndexChanged"><asp:ListItem/>
                     </asp:DropDownList>
                 </td>
                 <td>
@@ -181,7 +179,6 @@
                 <td class="auto-style3">Localidad:</td>
                 <td class="auto-style2">
                     <asp:DropDownList ID="ddlLocalidad" runat="server">
-                        <asp:ListItem Text="-- Seleccione una provincia primero --" Value="0" />
                     </asp:DropDownList>
                 </td>
                 <td>
@@ -217,7 +214,7 @@
             <tr>
                 <td class="auto-style4">Usuario:</td>
                 <td class="auto-style5">
-                    <asp:TextBox ID="txtUsuario" runat="server"></asp:TextBox>
+                    <asp:TextBox ID="txtUsuario" runat="server" MaxLength="50"></asp:TextBox>
                 </td>
                 <td class="auto-style7">
                     <asp:RequiredFieldValidator ID="rfvUsuario" runat="server" ControlToValidate="txtUsuario" ErrorMessage="Ingrese el usuario" ForeColor="Red"></asp:RequiredFieldValidator>
@@ -228,7 +225,7 @@
             <tr>
                 <td class="auto-style3">Contraseña:</td>
                 <td class="auto-style2">
-                    <asp:TextBox ID="txtContrasenia" runat="server" TextMode="Password"></asp:TextBox>
+                    <asp:TextBox ID="txtContrasenia" runat="server" TextMode="Password" MaxLength="100"></asp:TextBox>
                 </td>
                 <td>
                     <asp:RequiredFieldValidator ID="rfvContrasenia" runat="server" ControlToValidate="txtContrasenia" ErrorMessage="Ingrese una contraseña" ForeColor="Red"></asp:RequiredFieldValidator>
@@ -239,7 +236,7 @@
             <tr>
                 <td class="auto-style3">Confirmar contraseña:</td>
                 <td class="auto-style2">
-                    <asp:TextBox ID="txtConfirmarContrasenia" runat="server" TextMode="Password"></asp:TextBox>
+                    <asp:TextBox ID="txtConfirmarContrasenia" runat="server" TextMode="Password" MaxLength="100"></asp:TextBox>
                 &nbsp; </td>
                 <td>
                     <asp:RequiredFieldValidator ID="rfvConfirmarContrasenia" runat="server" ControlToValidate="txtConfirmarContrasenia" ErrorMessage="Confirme la contraseña" ForeColor="Red"></asp:RequiredFieldValidator>

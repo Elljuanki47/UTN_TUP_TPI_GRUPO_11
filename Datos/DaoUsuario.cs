@@ -44,5 +44,20 @@ namespace Datos
 
             return usuario;
         }
+
+        public bool existeNombreUsuario(string nombreUsuario, int idExcluir)
+        {
+            string consulta = @"SELECT COUNT (*) FROM Usuarios WHERE Nombre_Usuario = @usuario AND ID_Usuario <> @idExcluir";
+
+            SqlParameter pUsuario = new SqlParameter("@usuario", SqlDbType.VarChar, 50);
+
+            pUsuario.Value = nombreUsuario.Trim();
+
+            SqlParameter pId = new SqlParameter("@idExcluir", idExcluir);
+
+            int cantidad = Convert.ToInt32(ds.EjecutarEscalar(consulta, pUsuario, pId));
+
+            return cantidad > 0;
+        }
     }
 }

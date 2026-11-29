@@ -80,8 +80,11 @@ namespace Datos
                 @idMedico,
                 1
             )";
-            SqlParameter pUsuario = new SqlParameter("@usuario", usu.Nombre_Usuario);
-            SqlParameter pClave = new SqlParameter("@clave", usu.Clave_Usuario);
+            SqlParameter pUsuario = new SqlParameter("@usuario", usu.Nombre_Usuario.Trim());
+            SqlParameter pClave = new SqlParameter("@clave", SqlDbType.VarChar, 100)
+            {
+                Value = usu.Clave_Usuario
+            };
             SqlParameter pIdMedico = new SqlParameter("@idMedico", idMedico);
 
             int tablaUsuario = ds.EjecutarConsulta(consultaUsuario, pUsuario, pClave, pIdMedico);
@@ -167,6 +170,30 @@ namespace Datos
             SqlParameter parametro = new SqlParameter("@idMedico", med.ID_Medico);
 
             return ds.EjecutarConsulta(consulta, parametro);
+        }
+
+        public bool existeDniMedico(int dni, int idExcluir)
+        {
+            string consulta = @"SELECT COUNT(*) FROM Medicos WHERE DNI_Medico = @dni AND ID_Medico <> @idExcluir"; 
+
+            SqlParameter pDni = new SqlParameter("@dni", dni);
+            SqlParameter pId = new SqlParameter("@idExcluir", idExcluir);
+
+            int cantidad = Convert.ToInt32(ds.EjecutarEscalar(consulta, pDni, pId));
+
+            return cantidad > 0;
+        }
+
+        public bool existeLegajoMedico(int legajo, int idExcluir)
+        {
+            string consulta = @"SELECT COUNT (*) FROM Medicos WHERE Legajo_Medico = @legajo AND ID_Medico <> @idExcluir";
+
+            SqlParameter pLegajo = new SqlParameter("@legajo", legajo);
+            SqlParameter pId = new SqlParameter("@idExcluir", idExcluir);
+
+            int cantidad = Convert.ToInt32(ds.EjecutarEscalar(consulta, pLegajo, pId));
+
+            return cantidad > 0;
         }
     }
 }
